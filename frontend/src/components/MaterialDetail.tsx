@@ -202,36 +202,70 @@ export function MaterialDetail({
                     <ul className="flex flex-col gap-2">
                       {data.prerequisites.map((p) => (
                         <li key={p.material_id}>
-                          <button
-                            type="button"
-                            onClick={() => onOpenRelated(p.material_id)}
-                            className="flex w-full items-start gap-3 rounded-xl px-3 py-3 text-left transition active:scale-[0.985]"
+                          <div
+                            className="flex w-full items-start gap-3 rounded-xl px-3 py-3"
                             style={{ background: 'var(--tg-bg)' }}
                           >
-                            <span
-                              className="mt-0.5 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase"
-                              style={{
-                                background: `color-mix(in srgb, ${accent} 18%, transparent)`,
-                                color: accent,
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (p.pdf_url) {
+                                  window.open(
+                                    p.pdf_url,
+                                    '_blank',
+                                    'noopener,noreferrer',
+                                  )
+                                } else {
+                                  onOpenRelated(p.material_id)
+                                }
                               }}
+                              className="flex min-w-0 flex-1 items-start gap-3 text-left"
                             >
-                              {TAB_LABELS[p.material_type].slice(0, 3)}
-                            </span>
-                            <div className="min-w-0 flex-1">
-                              <div className="text-[14px] font-medium leading-snug">
-                                {p.title}
-                              </div>
-                              <div
-                                className="mt-0.5 text-[12px]"
-                                style={{ color: 'var(--tg-hint)' }}
+                              <span
+                                className="mt-0.5 rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase"
+                                style={{
+                                  background: `color-mix(in srgb, ${accent} 18%, transparent)`,
+                                  color: accent,
+                                }}
                               >
-                                {[p.slide_hint, p.task_hint]
-                                  .filter(Boolean)
-                                  .join(' · ')}
+                                {TAB_LABELS[p.material_type].slice(0, 3)}
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[14px] font-medium leading-snug">
+                                  {p.title}
+                                </div>
+                                <div
+                                  className="mt-0.5 text-[12px]"
+                                  style={{ color: 'var(--tg-hint)' }}
+                                >
+                                  {[p.slide_hint, p.task_hint]
+                                    .filter(Boolean)
+                                    .join(' · ')}
+                                </div>
+                                {p.reason && (
+                                  <div
+                                    className="mt-1 text-[12px] leading-snug"
+                                    style={{ color: 'var(--tg-subtitle)' }}
+                                  >
+                                    {p.reason}
+                                  </div>
+                                )}
                               </div>
-                            </div>
-                            <span style={{ color: 'var(--tg-hint)' }}>›</span>
-                          </button>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onOpenRelated(p.material_id)}
+                              className="mt-0.5 shrink-0 rounded-lg px-2 py-1 text-[12px]"
+                              style={{
+                                background:
+                                  'color-mix(in srgb, var(--tg-hint) 14%, transparent)',
+                                color: 'var(--tg-hint)',
+                              }}
+                              aria-label="Открыть карточку материала"
+                            >
+                              ›
+                            </button>
+                          </div>
                         </li>
                       ))}
                     </ul>

@@ -11,6 +11,10 @@ frontend/dist/
 frontend/node_modules/
 public/
 !public/.gitkeep
+base/
+*.pdf
+scripts/uploaded_urls.json
+course_index.json
 .DS_Store
 *.log
 .vercel/

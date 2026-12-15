@@ -12,6 +12,8 @@ export interface PrerequisiteRef {
   material_type: MaterialType
   slide_hint: string | null
   task_hint: string | null
+  pdf_url?: string | null
+  reason?: string | null
 }
 
 export interface MaterialSummary {

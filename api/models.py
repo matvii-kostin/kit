@@ -44,6 +44,7 @@ class PrerequisiteRef(BaseModel):
 
     slide_hint / task_hint — человекочитаемые подсказки
     («слайды 12–18», «задача 3»).
+    pdf_url — публичная ссылка на PDF, часто с якорем #page=N.
     """
 
     material_id: str
@@ -51,6 +52,8 @@ class PrerequisiteRef(BaseModel):
     material_type: MaterialType
     slide_hint: Optional[str] = None
     task_hint: Optional[str] = None
+    pdf_url: Optional[str] = None
+    reason: Optional[str] = None
 
 
 class MaterialSummary(BaseModel):

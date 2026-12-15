@@ -51,6 +51,18 @@ export function PdfPreview({ title, pages, pdfUrl, accent }: PdfPreviewProps) {
               {pdfUrl}
             </div>
           )}
+          {pdfUrl?.startsWith('http') && (
+            <button
+              type="button"
+              className="relative mt-3 rounded-lg px-3 py-2 text-[13px] font-medium text-white"
+              style={{ background: accent }}
+              onClick={() =>
+                window.open(pdfUrl, '_blank', 'noopener,noreferrer')
+              }
+            >
+              Open PDF
+            </button>
+          )}
         </div>
 
         <div className="relative text-center">
