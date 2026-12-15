@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+/* Fallback-тема (вне Telegram) + переменные от WebApp */
+:root {
+  --tg-bg: #f4f6f8;
+  --tg-text: #1a1a1a;
+  --tg-hint: #8e8e93;
+  --tg-link: #2aabee;
+  --tg-button: #2aabee;
+  --tg-button-text: #ffffff;
+  --tg-secondary-bg: #ffffff;
+  --tg-header-bg: #f4f6f8;
+  --tg-section-bg: #ffffff;
+  --tg-accent: #2aabee;
+  --tg-subtitle: #6d6d72;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --radius: 16px;
+  --font: 'SF Pro Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme='dark'] {
+  --tg-bg: #0f0f0f;
+  --tg-text: #f2f2f7;
+  --tg-hint: #8e8e93;
+  --tg-link: #5ac8fa;
+  --tg-button: #2aabee;
+  --tg-button-text: #ffffff;
+  --tg-secondary-bg: #1c1c1e;
+  --tg-header-bg: #0f0f0f;
+  --tg-section-bg: #1c1c1e;
+  --tg-accent: #5ac8fa;
+  --tg-subtitle: #98989f;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--tg-bg);
+  color: var(--tg-text);
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+.animate-sheet-in {
+  animation: sheet-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.progress-fill {
+  transform-origin: left center;
+  animation: progress-fill 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scroll-hide {
+  scrollbar-width: none;
+}
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
