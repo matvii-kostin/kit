@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { fetchCourse } from '../api/client'
 import { MaterialDetail } from '../components/MaterialDetail'
 import { MaterialList } from '../components/MaterialList'
-import { ProgressBar } from '../components/ProgressBar'
 import { TabBar } from '../components/TabBar'
 import type {
   CourseDetail,
@@ -39,14 +38,6 @@ export function CoursePage({ courseId }: CoursePageProps) {
     return Object.fromEntries(
       Object.entries(course.materials).map(([k, v]) => [k, v.length]),
     ) as Partial<Record<MaterialType, number>>
-  }, [course])
-
-  const progress = useMemo(() => {
-    if (!course) return { done: 0, total: 0, value: 0 }
-    const blaetter = course.materials.ubungsblatt ?? []
-    const done = blaetter.filter((m) => m.status === 'done').length
-    const total = blaetter.length
-    return { done, total, value: total ? done / total : 0 }
   }, [course])
 
   function handleStatusChanged(materialId: string, status: MaterialStatus) {
@@ -110,17 +101,6 @@ export function CoursePage({ courseId }: CoursePageProps) {
             >
               {course.title}
             </h1>
-            <div className="mt-3">
-              <div className="mb-1.5 flex justify-between text-[12px]">
-                <span style={{ color: 'var(--tg-hint)' }}>
-                  Übungsblätter
-                </span>
-                <span className="font-medium tabular-nums" style={{ color: accent }}>
-                  {progress.done}/{progress.total}
-                </span>
-              </div>
-              <ProgressBar value={progress.value} color={accent} />
-            </div>
           </header>
 
           <div className="mb-4">

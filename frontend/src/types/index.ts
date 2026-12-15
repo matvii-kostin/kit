@@ -35,9 +35,6 @@ export interface CourseSummary {
   code: string
   title: string
   color: string
-  total_ubungsblaetter: number
-  done_ubungsblaetter: number
-  progress: number
 }
 
 export interface CourseDetail {

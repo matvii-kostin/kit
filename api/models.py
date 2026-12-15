@@ -83,9 +83,6 @@ class CourseSummary(BaseModel):
     code: str
     title: str
     color: str = Field(description="Акцентный цвет UI, hex")
-    total_ubungsblaetter: int
-    done_ubungsblaetter: int
-    progress: float = Field(description="Доля выполненных блат, 0..1")
 
 
 class CourseDetail(BaseModel):

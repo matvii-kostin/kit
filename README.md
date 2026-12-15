@@ -18,7 +18,7 @@ requirements.txt
 
 | Метод | Путь | Описание |
 |-------|------|----------|
-| `GET` | `/api/courses` | Список курсов + прогресс по Übungsblatt |
+| `GET` | `/api/courses` | Список курсов |
 | `GET` | `/api/courses/{id}` | Материалы курса по типам |
 | `GET` | `/api/materials/{id}` | Детали + summary + prerequisites |
 | `PATCH` | `/api/materials/{id}/status` | `{ "status": "todo" \| "in_progress" \| "done" }` |

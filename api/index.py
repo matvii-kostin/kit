@@ -88,24 +88,6 @@ app.add_middleware(
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _progress_for_course(course_id: str) -> tuple[int, int, float]:
-    """(total_blaetter, done_blaetter, progress 0..1)."""
-    blaetter = [
-        m
-        for m in MATERIALS
-        if m["course_id"] == course_id
-        and m["material_type"] == MaterialType.UBUNGSBLATT
-    ]
-    total = len(blaetter)
-    done = sum(
-        1
-        for m in blaetter
-        if MATERIAL_STATUS.get(m["id"]) == MaterialStatus.DONE
-    )
-    progress = (done / total) if total else 0.0
-    return total, done, progress
-
-
 def _to_summary(raw: dict) -> MaterialSummary:
     mid = raw["id"]
     return MaterialSummary(
@@ -144,22 +126,16 @@ def _to_detail(raw: dict) -> MaterialDetail:
 
 @app.get("/api/courses", response_model=list[CourseSummary])
 def list_courses() -> list[CourseSummary]:
-    """Список предметов с прогрессом по Übungsblatt."""
-    result: list[CourseSummary] = []
-    for c in COURSES:
-        total, done, progress = _progress_for_course(c["id"])
-        result.append(
-            CourseSummary(
-                id=c["id"],
-                code=c["code"],
-                title=c["title"],
-                color=c["color"],
-                total_ubungsblaetter=total,
-                done_ubungsblaetter=done,
-                progress=progress,
-            )
+    """Список предметов."""
+    return [
+        CourseSummary(
+            id=c["id"],
+            code=c["code"],
+            title=c["title"],
+            color=c["color"],
         )
-    return result
+        for c in COURSES
+    ]
 
 
 @app.get("/api/courses/{course_id}", response_model=CourseDetail)
