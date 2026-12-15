@@ -9,6 +9,8 @@ __pycache__/
 node_modules/
 frontend/dist/
 frontend/node_modules/
+public/
+!public/.gitkeep
 .DS_Store
 *.log
 .vercel/
