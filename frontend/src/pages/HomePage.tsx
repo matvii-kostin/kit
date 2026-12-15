@@ -48,7 +48,7 @@ export function HomePage({ onOpenCourse }: HomePageProps) {
           className="mt-1 text-[14px] leading-snug"
           style={{ color: 'var(--tg-subtitle)' }}
         >
-          4 предмета · материалы и Übungsblätter
+          5 предметов · материалы и Übungsblätter
         </p>
       </header>
 

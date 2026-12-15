@@ -1,5 +1,5 @@
 """
-Мок-данные для 4 предметов.
+Мок-данные для 5 предметов.
 
 Структура готова к миграции в Supabase:
   - COURSES  → таблица courses
@@ -49,6 +49,12 @@ COURSES: list[dict[str, Any]] = [
         "code": "LA2",
         "title": "Lineare Algebra 2",
         "color": "#AF52DE",
+    },
+    {
+        "id": "gwt",
+        "code": "GWT",
+        "title": "Grundlagen der Wahrscheinlichkeitstheorie",
+        "color": "#FF2D55",
     },
 ]
 
@@ -1084,6 +1090,256 @@ MATERIALS: list[dict[str, Any]] = [
             },
         ],
     },
+    # ===================== GWT =====================
+    {
+        "id": "gwt-vl-1",
+        "course_id": "gwt",
+        "title": "Wahrscheinlichkeitsräume",
+        "material_type": MaterialType.VORLESUNG,
+        "number": 1,
+        "pdf_url": "/pdfs/gwt/vl01.pdf",
+        "pages": 32,
+        "summary": [
+            "Ergebnisraum und Ereignisse",
+            "Axiome von Kolmogorov",
+            "Laplace-Räume",
+        ],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-vl-2",
+        "course_id": "gwt",
+        "title": "Bedingte Wahrscheinlichkeit",
+        "material_type": MaterialType.VORLESUNG,
+        "number": 2,
+        "pdf_url": "/pdfs/gwt/vl02.pdf",
+        "pages": 34,
+        "summary": [
+            "Bedingte Wahrscheinlichkeit",
+            "Satz von Bayes",
+            "Unabhängigkeit von Ereignissen",
+        ],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-vl-3",
+        "course_id": "gwt",
+        "title": "Zufallsvariablen",
+        "material_type": MaterialType.VORLESUNG,
+        "number": 3,
+        "pdf_url": "/pdfs/gwt/vl03.pdf",
+        "pages": 38,
+        "summary": [
+            "Diskrete Zufallsvariablen",
+            "Erwartungswert und Varianz",
+            "Wichtige Verteilungen (Binomi, Poisson, Geom.)",
+        ],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-vl-4",
+        "course_id": "gwt",
+        "title": "Stetige Verteilungen & Grenzwertsätze",
+        "material_type": MaterialType.VORLESUNG,
+        "number": 4,
+        "pdf_url": "/pdfs/gwt/vl04.pdf",
+        "pages": 40,
+        "summary": [
+            "Dichte und Verteilungsfunktion",
+            "Normalverteilung",
+            "GGZ und zentraler Grenzwertsatz",
+        ],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-ue-1",
+        "course_id": "gwt",
+        "title": "Übung 1: W-Räume rechnen",
+        "material_type": MaterialType.UBUNG,
+        "number": 1,
+        "pdf_url": "/pdfs/gwt/ue01.pdf",
+        "pages": 5,
+        "summary": ["Laplace-Modelle", "Mengenalgebra der Ereignisse"],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-ue-2",
+        "course_id": "gwt",
+        "title": "Übung 2: Bayes & Unabhängigkeit",
+        "material_type": MaterialType.UBUNG,
+        "number": 2,
+        "pdf_url": "/pdfs/gwt/ue02.pdf",
+        "pages": 6,
+        "summary": ["Bayes-Aufgaben", "Unabhängigkeit prüfen"],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-ue-3",
+        "course_id": "gwt",
+        "title": "Übung 3: Erwartung & Varianz",
+        "material_type": MaterialType.UBUNG,
+        "number": 3,
+        "pdf_url": "/pdfs/gwt/ue03.pdf",
+        "pages": 7,
+        "summary": ["E[X] und Var(X) berechnen", "Verteilungen erkennen"],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-tut-1",
+        "course_id": "gwt",
+        "title": "Tutorium 1: Grundlagen",
+        "material_type": MaterialType.TUTORIUM,
+        "number": 1,
+        "pdf_url": "/pdfs/gwt/tut01.pdf",
+        "pages": 9,
+        "summary": ["Typische Zählargumente", "Fehlerschwerpunkte Laplace"],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-tut-2",
+        "course_id": "gwt",
+        "title": "Tutorium 2: ZV & Grenzwerte",
+        "material_type": MaterialType.TUTORIUM,
+        "number": 2,
+        "pdf_url": "/pdfs/gwt/tut02.pdf",
+        "pages": 11,
+        "summary": ["Rechnen mit Verteilungen", "ZGS-Skizzen"],
+        "prerequisites": [],
+    },
+    {
+        "id": "gwt-blatt-1",
+        "course_id": "gwt",
+        "title": "Übungsblatt 1",
+        "material_type": MaterialType.UBUNGSBLATT,
+        "number": 1,
+        "pdf_url": "/pdfs/gwt/blatt01.pdf",
+        "pages": 3,
+        "summary": [
+            "Ereignisse und Wahrscheinlichkeiten",
+            "Laplace-Experimente",
+            "Gegenereignisse und Vereinigungen",
+        ],
+        "prerequisites": [
+            {
+                "material_id": "gwt-vl-1",
+                "title": "Wahrscheinlichkeitsräume",
+                "material_type": MaterialType.VORLESUNG,
+                "slide_hint": "Slides 1–22",
+                "task_hint": None,
+            },
+            {
+                "material_id": "gwt-ue-1",
+                "title": "Übung 1: W-Räume rechnen",
+                "material_type": MaterialType.UBUNG,
+                "slide_hint": None,
+                "task_hint": "Aufgaben 1–2",
+            },
+            {
+                "material_id": "gwt-tut-1",
+                "title": "Tutorium 1: Grundlagen",
+                "material_type": MaterialType.TUTORIUM,
+                "slide_hint": "Seiten 1–6",
+                "task_hint": None,
+            },
+        ],
+    },
+    {
+        "id": "gwt-blatt-2",
+        "course_id": "gwt",
+        "title": "Übungsblatt 2",
+        "material_type": MaterialType.UBUNGSBLATT,
+        "number": 2,
+        "pdf_url": "/pdfs/gwt/blatt02.pdf",
+        "pages": 4,
+        "summary": [
+            "Bedingte Wahrscheinlichkeit",
+            "Satz von Bayes anwenden",
+            "Unabhängigkeit von Ereignissen",
+        ],
+        "prerequisites": [
+            {
+                "material_id": "gwt-vl-2",
+                "title": "Bedingte Wahrscheinlichkeit",
+                "material_type": MaterialType.VORLESUNG,
+                "slide_hint": "Slides 1–26",
+                "task_hint": None,
+            },
+            {
+                "material_id": "gwt-ue-2",
+                "title": "Übung 2: Bayes & Unabhängigkeit",
+                "material_type": MaterialType.UBUNG,
+                "slide_hint": None,
+                "task_hint": "Aufgaben 1–3",
+            },
+        ],
+    },
+    {
+        "id": "gwt-blatt-3",
+        "course_id": "gwt",
+        "title": "Übungsblatt 3",
+        "material_type": MaterialType.UBUNGSBLATT,
+        "number": 3,
+        "pdf_url": "/pdfs/gwt/blatt03.pdf",
+        "pages": 4,
+        "summary": [
+            "Diskrete Zufallsvariablen",
+            "Erwartungswert und Varianz",
+            "Binomial- und Poisson-Modelle",
+        ],
+        "prerequisites": [
+            {
+                "material_id": "gwt-vl-3",
+                "title": "Zufallsvariablen",
+                "material_type": MaterialType.VORLESUNG,
+                "slide_hint": "Slides 4–30",
+                "task_hint": None,
+            },
+            {
+                "material_id": "gwt-ue-3",
+                "title": "Übung 3: Erwartung & Varianz",
+                "material_type": MaterialType.UBUNG,
+                "slide_hint": None,
+                "task_hint": "Aufgaben 1–2",
+            },
+            {
+                "material_id": "gwt-tut-2",
+                "title": "Tutorium 2: ZV & Grenzwerte",
+                "material_type": MaterialType.TUTORIUM,
+                "slide_hint": "Seiten 1–6",
+                "task_hint": None,
+            },
+        ],
+    },
+    {
+        "id": "gwt-blatt-4",
+        "course_id": "gwt",
+        "title": "Übungsblatt 4",
+        "material_type": MaterialType.UBUNGSBLATT,
+        "number": 4,
+        "pdf_url": "/pdfs/gwt/blatt04.pdf",
+        "pages": 5,
+        "summary": [
+            "Stetige Dichten",
+            "Normalverteilung",
+            "Anwendung des zentralen Grenzwertsatzes",
+        ],
+        "prerequisites": [
+            {
+                "material_id": "gwt-vl-4",
+                "title": "Stetige Verteilungen & Grenzwertsätze",
+                "material_type": MaterialType.VORLESUNG,
+                "slide_hint": "Slides 1–32",
+                "task_hint": None,
+            },
+            {
+                "material_id": "gwt-tut-2",
+                "title": "Tutorium 2: ZV & Grenzwerte",
+                "material_type": MaterialType.TUTORIUM,
+                "slide_hint": "Seiten 7–11",
+                "task_hint": None,
+            },
+        ],
+    },
 ]
 
 
@@ -1092,7 +1348,7 @@ MATERIALS: list[dict[str, Any]] = [
 # ---------------------------------------------------------------------------
 
 def _default_statuses() -> dict[str, MaterialStatus]:
-    """Начальные статусы: часть блат уже в работе / закрыта — для демо прогресса."""
+    """Начальные статусы: часть блат уже в работе / закрыта — для демо."""
     statuses: dict[str, MaterialStatus] = {
         m["id"]: MaterialStatus.TODO for m in MATERIALS
     }
@@ -1108,6 +1364,8 @@ def _default_statuses() -> dict[str, MaterialStatus]:
     # LA2
     statuses["la2-blatt-1"] = MaterialStatus.DONE
     statuses["la2-blatt-2"] = MaterialStatus.IN_PROGRESS
+    # GWT
+    statuses["gwt-blatt-1"] = MaterialStatus.IN_PROGRESS
     return statuses
 
 
